@@ -3,8 +3,9 @@ $root = Split-Path -Parent $PSScriptRoot
 
 Push-Location $root
 try {
+    Write-Host "Running full .NET suite (includes Testcontainers Postgres core-flow tests)..."
     dotnet test Ebanking.slnx
-    if ($LASTEXITCODE -ne 0) { throw "dotnet test failed." }
+    if ($LASTEXITCODE -ne 0) { throw "dotnet test failed. Ensure Docker Desktop is running for integration tests." }
 
     foreach ($app in @("src/apps/web-customer", "src/apps/web-admin")) {
         if (Test-Path (Join-Path $app "package.json")) {

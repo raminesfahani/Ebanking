@@ -1,0 +1,14 @@
+﻿<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+
+  <!-- Force patched Cryptography.Xml over vulnerable 9.0.0 pulled by Identity.EFCore / related packages -->
+  <ItemGroup Condition="$([System.String]::Copy('$(MSBuildProjectName)').Contains('Infrastructure'))">
+    <PackageReference Include="System.Security.Cryptography.Xml" />
+  </ItemGroup>
+</Project>

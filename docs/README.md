@@ -2,6 +2,8 @@
 
 Ebanking is a domain-oriented banking platform built as independently deployable .NET services. Clients call the API gateway, which routes requests to bounded contexts. Each service owns its application, domain, infrastructure, database, and tests.
 
+**Start here for a full walkthrough:** [Architecture & Process Guide](architecture-guide.md) — system structure, request flows, money model, and end-to-end business processes.
+
 ## System shape
 
 ```text

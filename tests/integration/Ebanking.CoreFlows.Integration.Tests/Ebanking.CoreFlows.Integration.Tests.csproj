@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Ebanking.Testing\Ebanking.Testing.csproj" />
+    <ProjectReference Include="..\..\..\src\services\identity\Ebanking.Identity.Api\Ebanking.Identity.Api.csproj">
+      <Aliases>IdentityApi</Aliases>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\src\services\account\Ebanking.Account.Api\Ebanking.Account.Api.csproj">
+      <Aliases>AccountApi</Aliases>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\src\services\ledger\Ebanking.Ledger.Api\Ebanking.Ledger.Api.csproj">
+      <Aliases>LedgerApi</Aliases>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\src\services\payment\Ebanking.Payment.Api\Ebanking.Payment.Api.csproj">
+      <Aliases>PaymentApi</Aliases>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\src\services\account\Ebanking.Account.Infrastructure\Ebanking.Account.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\services\ledger\Ebanking.Ledger.Infrastructure\Ebanking.Ledger.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\services\payment\Ebanking.Payment.Infrastructure\Ebanking.Payment.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

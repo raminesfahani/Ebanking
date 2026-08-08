@@ -108,4 +108,9 @@
     <Project Path="src/services/statement/Ebanking.Statement.Infrastructure/Ebanking.Statement.Infrastructure.csproj" />
     <Project Path="src/services/statement/Ebanking.Statement.Integration.Tests/Ebanking.Statement.Integration.Tests.csproj" />
   </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/integration/">
+    <Project Path="tests/integration/Ebanking.CoreFlows.Integration.Tests/Ebanking.CoreFlows.Integration.Tests.csproj" />
+    <Project Path="tests/integration/Ebanking.Testing/Ebanking.Testing.csproj" />
+  </Folder>
 </Solution>
