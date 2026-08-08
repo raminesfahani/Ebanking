@@ -1,0 +1,6 @@
+@Ebanking.Fraud.Api_HostAddress = http://localhost:5211
+
+GET {{Ebanking.Fraud.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

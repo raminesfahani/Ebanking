@@ -1,0 +1,1 @@
+using System.Reflection;namespace Ebanking.Audit.Integration.Tests;public class SmokeTests{[Fact]public void Api_assembly_is_referenced()=>Assert.Equal("Ebanking.Audit.Api",Assembly.Load("Ebanking.Audit.Api").GetName().Name);}

@@ -1,0 +1,1 @@
+namespace Ebanking.Audit.Domain.Tests; public class DomainTests { [Fact] public void Domain_project_loads() => Assert.NotNull(typeof(Ebanking.Audit.Domain.AuditRecord)); }

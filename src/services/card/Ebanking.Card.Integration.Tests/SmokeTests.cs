@@ -1,0 +1,1 @@
+using System.Reflection;namespace Ebanking.Card.Integration.Tests;public class SmokeTests{[Fact]public void Api_assembly_is_referenced()=>Assert.Equal("Ebanking.Card.Api",Assembly.Load("Ebanking.Card.Api").GetName().Name);}

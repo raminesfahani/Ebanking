@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+.vs/
+.idea/
+*.user
+*.suo
+.env
+.env.*
+!.env.example
+TestResults/
+coverage/
+*.log
+.DS_Store
+playwright-report/
+test-results/

@@ -1,0 +1,26 @@
+# Banking glossary
+
+- **Account:** A financial arrangement used to hold and transact funds.
+- **Available balance:** Funds currently available after holds and pending activity.
+- **BBAN:** Basic Bank Account Number, the country-specific portion of an IBAN.
+- **Beneficiary:** The party receiving a payment.
+- **Card authorization:** Approval or decline of a proposed card transaction.
+- **Clearing:** Exchange and validation of payment instructions before settlement.
+- **Credit:** A ledger entry on the credit side; its balance effect depends on account type.
+- **Debit:** A ledger entry on the debit side; its balance effect depends on account type.
+- **Double-entry:** Accounting method where every journal balances total debits and credits.
+- **FX:** Foreign exchange; conversion between currencies at an agreed rate.
+- **General ledger:** Authoritative collection of financial accounts and posted journals.
+- **Hold:** A temporary reservation that reduces available funds without final settlement.
+- **IBAN:** International Bank Account Number, validated with a MOD-97 checksum.
+- **Idempotency key:** Stable request identifier that prevents duplicate business effects.
+- **Journal:** A balanced set of ledger entries representing one financial event.
+- **KYC:** Know Your Customer identity and due-diligence controls.
+- **Ledger balance:** Balance derived from posted ledger entries.
+- **MFA:** Multi-factor authentication using more than one authentication factor.
+- **Posting:** Final, immutable recording of a journal in the ledger.
+- **Reconciliation:** Comparison of records between systems to identify discrepancies.
+- **Reversal:** Compensating journal that offsets an earlier posting.
+- **Settlement:** Final transfer of value between parties or financial institutions.
+- **Statement:** Periodic account activity and balance report.
+- **Value date:** Date on which a transaction affects interest or accounting value.

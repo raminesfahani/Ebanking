@@ -1,0 +1,6 @@
+@Ebanking.Audit.Api_HostAddress = http://localhost:5118
+
+GET {{Ebanking.Audit.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

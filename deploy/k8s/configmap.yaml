@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ebanking-config
+  namespace: ebanking
+data:
+  ASPNETCORE_ENVIRONMENT: Production
+  Kafka__Enabled: "true"
+  Kafka__BootstrapServers: kafka:9092
+  Kafka__GroupId: ebanking
+  Jwt__Issuer: ebanking
+  Jwt__Audience: ebanking
+  # Development example only. Use an external secret manager in production.
+  Jwt__Secret: change-this-development-jwt-secret-at-least-32-characters

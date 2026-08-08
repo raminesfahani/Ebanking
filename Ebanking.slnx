@@ -1,0 +1,111 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/building-blocks/">
+    <Project Path="src/building-blocks/Ebanking.BuildingBlocks.Application/Ebanking.BuildingBlocks.Application.csproj" />
+    <Project Path="src/building-blocks/Ebanking.BuildingBlocks.EventBus/Ebanking.BuildingBlocks.EventBus.csproj" />
+    <Project Path="src/building-blocks/Ebanking.BuildingBlocks.Infrastructure/Ebanking.BuildingBlocks.Infrastructure.csproj" />
+    <Project Path="src/building-blocks/Ebanking.BuildingBlocks.Observability/Ebanking.BuildingBlocks.Observability.csproj" />
+    <Project Path="src/building-blocks/Ebanking.SharedKernel.Tests/Ebanking.SharedKernel.Tests.csproj" />
+    <Project Path="src/building-blocks/Ebanking.SharedKernel/Ebanking.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/gateways/">
+    <Project Path="src/gateways/ApiGateway/ApiGateway.csproj" />
+  </Folder>
+  <Folder Name="/src/services/" />
+  <Folder Name="/src/services/account/">
+    <Project Path="src/services/account/Ebanking.Account.Api/Ebanking.Account.Api.csproj" />
+    <Project Path="src/services/account/Ebanking.Account.Application/Ebanking.Account.Application.csproj" />
+    <Project Path="src/services/account/Ebanking.Account.Domain.Tests/Ebanking.Account.Domain.Tests.csproj" />
+    <Project Path="src/services/account/Ebanking.Account.Domain/Ebanking.Account.Domain.csproj" />
+    <Project Path="src/services/account/Ebanking.Account.Infrastructure/Ebanking.Account.Infrastructure.csproj" />
+    <Project Path="src/services/account/Ebanking.Account.Integration.Tests/Ebanking.Account.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/audit/">
+    <Project Path="src/services/audit/Ebanking.Audit.Api/Ebanking.Audit.Api.csproj" />
+    <Project Path="src/services/audit/Ebanking.Audit.Application/Ebanking.Audit.Application.csproj" />
+    <Project Path="src/services/audit/Ebanking.Audit.Domain.Tests/Ebanking.Audit.Domain.Tests.csproj" />
+    <Project Path="src/services/audit/Ebanking.Audit.Domain/Ebanking.Audit.Domain.csproj" />
+    <Project Path="src/services/audit/Ebanking.Audit.Infrastructure/Ebanking.Audit.Infrastructure.csproj" />
+    <Project Path="src/services/audit/Ebanking.Audit.Integration.Tests/Ebanking.Audit.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/card/">
+    <Project Path="src/services/card/Ebanking.Card.Api/Ebanking.Card.Api.csproj" />
+    <Project Path="src/services/card/Ebanking.Card.Application/Ebanking.Card.Application.csproj" />
+    <Project Path="src/services/card/Ebanking.Card.Domain.Tests/Ebanking.Card.Domain.Tests.csproj" />
+    <Project Path="src/services/card/Ebanking.Card.Domain/Ebanking.Card.Domain.csproj" />
+    <Project Path="src/services/card/Ebanking.Card.Infrastructure/Ebanking.Card.Infrastructure.csproj" />
+    <Project Path="src/services/card/Ebanking.Card.Integration.Tests/Ebanking.Card.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/customer/">
+    <Project Path="src/services/customer/Ebanking.Customer.Api/Ebanking.Customer.Api.csproj" />
+    <Project Path="src/services/customer/Ebanking.Customer.Application/Ebanking.Customer.Application.csproj" />
+    <Project Path="src/services/customer/Ebanking.Customer.Domain.Tests/Ebanking.Customer.Domain.Tests.csproj" />
+    <Project Path="src/services/customer/Ebanking.Customer.Domain/Ebanking.Customer.Domain.csproj" />
+    <Project Path="src/services/customer/Ebanking.Customer.Infrastructure/Ebanking.Customer.Infrastructure.csproj" />
+    <Project Path="src/services/customer/Ebanking.Customer.Integration.Tests/Ebanking.Customer.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/fraud/">
+    <Project Path="src/services/fraud/Ebanking.Fraud.Api/Ebanking.Fraud.Api.csproj" />
+    <Project Path="src/services/fraud/Ebanking.Fraud.Application/Ebanking.Fraud.Application.csproj" />
+    <Project Path="src/services/fraud/Ebanking.Fraud.Domain.Tests/Ebanking.Fraud.Domain.Tests.csproj" />
+    <Project Path="src/services/fraud/Ebanking.Fraud.Domain/Ebanking.Fraud.Domain.csproj" />
+    <Project Path="src/services/fraud/Ebanking.Fraud.Infrastructure/Ebanking.Fraud.Infrastructure.csproj" />
+    <Project Path="src/services/fraud/Ebanking.Fraud.Integration.Tests/Ebanking.Fraud.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/fx/">
+    <Project Path="src/services/fx/Ebanking.Fx.Api/Ebanking.Fx.Api.csproj" />
+    <Project Path="src/services/fx/Ebanking.Fx.Application/Ebanking.Fx.Application.csproj" />
+    <Project Path="src/services/fx/Ebanking.Fx.Domain.Tests/Ebanking.Fx.Domain.Tests.csproj" />
+    <Project Path="src/services/fx/Ebanking.Fx.Domain/Ebanking.Fx.Domain.csproj" />
+    <Project Path="src/services/fx/Ebanking.Fx.Infrastructure/Ebanking.Fx.Infrastructure.csproj" />
+    <Project Path="src/services/fx/Ebanking.Fx.Integration.Tests/Ebanking.Fx.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/identity/">
+    <Project Path="src/services/identity/Ebanking.Identity.Api/Ebanking.Identity.Api.csproj" />
+    <Project Path="src/services/identity/Ebanking.Identity.Application/Ebanking.Identity.Application.csproj" />
+    <Project Path="src/services/identity/Ebanking.Identity.Domain.Tests/Ebanking.Identity.Domain.Tests.csproj" />
+    <Project Path="src/services/identity/Ebanking.Identity.Domain/Ebanking.Identity.Domain.csproj" />
+    <Project Path="src/services/identity/Ebanking.Identity.Infrastructure/Ebanking.Identity.Infrastructure.csproj" />
+    <Project Path="src/services/identity/Ebanking.Identity.Integration.Tests/Ebanking.Identity.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/ledger/">
+    <Project Path="src/services/ledger/Ebanking.Ledger.Api/Ebanking.Ledger.Api.csproj" />
+    <Project Path="src/services/ledger/Ebanking.Ledger.Application/Ebanking.Ledger.Application.csproj" />
+    <Project Path="src/services/ledger/Ebanking.Ledger.Domain.Tests/Ebanking.Ledger.Domain.Tests.csproj" />
+    <Project Path="src/services/ledger/Ebanking.Ledger.Domain/Ebanking.Ledger.Domain.csproj" />
+    <Project Path="src/services/ledger/Ebanking.Ledger.Infrastructure/Ebanking.Ledger.Infrastructure.csproj" />
+    <Project Path="src/services/ledger/Ebanking.Ledger.Integration.Tests/Ebanking.Ledger.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/loan/">
+    <Project Path="src/services/loan/Ebanking.Loan.Api/Ebanking.Loan.Api.csproj" />
+    <Project Path="src/services/loan/Ebanking.Loan.Application/Ebanking.Loan.Application.csproj" />
+    <Project Path="src/services/loan/Ebanking.Loan.Domain.Tests/Ebanking.Loan.Domain.Tests.csproj" />
+    <Project Path="src/services/loan/Ebanking.Loan.Domain/Ebanking.Loan.Domain.csproj" />
+    <Project Path="src/services/loan/Ebanking.Loan.Infrastructure/Ebanking.Loan.Infrastructure.csproj" />
+    <Project Path="src/services/loan/Ebanking.Loan.Integration.Tests/Ebanking.Loan.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/notification/">
+    <Project Path="src/services/notification/Ebanking.Notification.Api/Ebanking.Notification.Api.csproj" />
+    <Project Path="src/services/notification/Ebanking.Notification.Application/Ebanking.Notification.Application.csproj" />
+    <Project Path="src/services/notification/Ebanking.Notification.Domain.Tests/Ebanking.Notification.Domain.Tests.csproj" />
+    <Project Path="src/services/notification/Ebanking.Notification.Domain/Ebanking.Notification.Domain.csproj" />
+    <Project Path="src/services/notification/Ebanking.Notification.Infrastructure/Ebanking.Notification.Infrastructure.csproj" />
+    <Project Path="src/services/notification/Ebanking.Notification.Integration.Tests/Ebanking.Notification.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/payment/">
+    <Project Path="src/services/payment/Ebanking.Payment.Api/Ebanking.Payment.Api.csproj" />
+    <Project Path="src/services/payment/Ebanking.Payment.Application/Ebanking.Payment.Application.csproj" />
+    <Project Path="src/services/payment/Ebanking.Payment.Domain.Tests/Ebanking.Payment.Domain.Tests.csproj" />
+    <Project Path="src/services/payment/Ebanking.Payment.Domain/Ebanking.Payment.Domain.csproj" />
+    <Project Path="src/services/payment/Ebanking.Payment.Infrastructure/Ebanking.Payment.Infrastructure.csproj" />
+    <Project Path="src/services/payment/Ebanking.Payment.Integration.Tests/Ebanking.Payment.Integration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/services/statement/">
+    <Project Path="src/services/statement/Ebanking.Statement.Api/Ebanking.Statement.Api.csproj" />
+    <Project Path="src/services/statement/Ebanking.Statement.Application/Ebanking.Statement.Application.csproj" />
+    <Project Path="src/services/statement/Ebanking.Statement.Domain.Tests/Ebanking.Statement.Domain.Tests.csproj" />
+    <Project Path="src/services/statement/Ebanking.Statement.Domain/Ebanking.Statement.Domain.csproj" />
+    <Project Path="src/services/statement/Ebanking.Statement.Infrastructure/Ebanking.Statement.Infrastructure.csproj" />
+    <Project Path="src/services/statement/Ebanking.Statement.Integration.Tests/Ebanking.Statement.Integration.Tests.csproj" />
+  </Folder>
+</Solution>

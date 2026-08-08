@@ -1,0 +1,1 @@
+namespace Ebanking.Fraud.Domain.Tests; public class DomainTests { [Fact] public void Domain_project_loads() => Assert.NotNull(typeof(Ebanking.Fraud.Domain.RiskAssessment)); }

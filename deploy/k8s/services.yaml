@@ -1,0 +1,328 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: identity, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: identity } }
+  template:
+    metadata: { labels: { app: identity } }
+    spec:
+      containers:
+        - name: identity
+          image: ghcr.io/your-org/ebanking-identity:latest
+          ports: [{ containerPort: 5101 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5101" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: identity-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5101 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: identity, namespace: ebanking }
+spec: { selector: { app: identity }, ports: [{ port: 5101, targetPort: 5101 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: customer, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: customer } }
+  template:
+    metadata: { labels: { app: customer } }
+    spec:
+      containers:
+        - name: customer
+          image: ghcr.io/your-org/ebanking-customer:latest
+          ports: [{ containerPort: 5102 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5102" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: customer-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5102 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: customer, namespace: ebanking }
+spec: { selector: { app: customer }, ports: [{ port: 5102, targetPort: 5102 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: account, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: account } }
+  template:
+    metadata: { labels: { app: account } }
+    spec:
+      containers:
+        - name: account
+          image: ghcr.io/your-org/ebanking-account:latest
+          ports: [{ containerPort: 5103 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5103" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: account-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5103 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: account, namespace: ebanking }
+spec: { selector: { app: account }, ports: [{ port: 5103, targetPort: 5103 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: ledger, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: ledger } }
+  template:
+    metadata: { labels: { app: ledger } }
+    spec:
+      containers:
+        - name: ledger
+          image: ghcr.io/your-org/ebanking-ledger:latest
+          ports: [{ containerPort: 5104 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5104" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: ledger-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5104 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: ledger, namespace: ebanking }
+spec: { selector: { app: ledger }, ports: [{ port: 5104, targetPort: 5104 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: payment, namespace: ebanking }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: payment } }
+  template:
+    metadata: { labels: { app: payment } }
+    spec:
+      containers:
+        - name: payment
+          image: ghcr.io/your-org/ebanking-payment:latest
+          ports: [{ containerPort: 5105 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5105" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: payment-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5105 }, initialDelaySeconds: 10 }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 1, memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: payment, namespace: ebanking }
+spec: { selector: { app: payment }, ports: [{ port: 5105, targetPort: 5105 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: card, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: card } }
+  template:
+    metadata: { labels: { app: card } }
+    spec:
+      containers:
+        - name: card
+          image: ghcr.io/your-org/ebanking-card:latest
+          ports: [{ containerPort: 5106 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5106" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: card-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5106 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: card, namespace: ebanking }
+spec: { selector: { app: card }, ports: [{ port: 5106, targetPort: 5106 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: loan, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: loan } }
+  template:
+    metadata: { labels: { app: loan } }
+    spec:
+      containers:
+        - name: loan
+          image: ghcr.io/your-org/ebanking-loan:latest
+          ports: [{ containerPort: 5107 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5107" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: loan-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5107 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: loan, namespace: ebanking }
+spec: { selector: { app: loan }, ports: [{ port: 5107, targetPort: 5107 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: fx, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: fx } }
+  template:
+    metadata: { labels: { app: fx } }
+    spec:
+      containers:
+        - name: fx
+          image: ghcr.io/your-org/ebanking-fx:latest
+          ports: [{ containerPort: 5108 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5108" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: fx-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5108 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: fx, namespace: ebanking }
+spec: { selector: { app: fx }, ports: [{ port: 5108, targetPort: 5108 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: notification, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: notification } }
+  template:
+    metadata: { labels: { app: notification } }
+    spec:
+      containers:
+        - name: notification
+          image: ghcr.io/your-org/ebanking-notification:latest
+          ports: [{ containerPort: 5109 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5109" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: notification-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5109 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: notification, namespace: ebanking }
+spec: { selector: { app: notification }, ports: [{ port: 5109, targetPort: 5109 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: fraud, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: fraud } }
+  template:
+    metadata: { labels: { app: fraud } }
+    spec:
+      containers:
+        - name: fraud
+          image: ghcr.io/your-org/ebanking-fraud:latest
+          ports: [{ containerPort: 5110 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5110" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: fraud-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5110 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: fraud, namespace: ebanking }
+spec: { selector: { app: fraud }, ports: [{ port: 5110, targetPort: 5110 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: audit, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: audit } }
+  template:
+    metadata: { labels: { app: audit } }
+    spec:
+      containers:
+        - name: audit
+          image: ghcr.io/your-org/ebanking-audit:latest
+          ports: [{ containerPort: 5111 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5111" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: audit-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5111 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: audit, namespace: ebanking }
+spec: { selector: { app: audit }, ports: [{ port: 5111, targetPort: 5111 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: statement, namespace: ebanking }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: statement } }
+  template:
+    metadata: { labels: { app: statement } }
+    spec:
+      containers:
+        - name: statement
+          image: ghcr.io/your-org/ebanking-statement:latest
+          ports: [{ containerPort: 5112 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env:
+            - { name: ASPNETCORE_URLS, value: "http://+:5112" }
+            - name: ConnectionStrings__Database
+              valueFrom: { secretKeyRef: { name: ebanking-secrets, key: statement-connection } }
+          readinessProbe: { httpGet: { path: /health, port: 5112 }, initialDelaySeconds: 10 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: statement, namespace: ebanking }
+spec: { selector: { app: statement }, ports: [{ port: 5112, targetPort: 5112 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: apigateway, namespace: ebanking }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: apigateway } }
+  template:
+    metadata: { labels: { app: apigateway } }
+    spec:
+      containers:
+        - name: apigateway
+          image: ghcr.io/your-org/ebanking-apigateway:latest
+          ports: [{ containerPort: 5080 }]
+          envFrom: [{ configMapRef: { name: ebanking-config } }]
+          env: [{ name: ASPNETCORE_URLS, value: "http://+:5080" }]
+          readinessProbe: { httpGet: { path: /health, port: 5080 }, initialDelaySeconds: 5 }
+          livenessProbe: { httpGet: { path: /health, port: 5080 }, initialDelaySeconds: 15 }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: 1, memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: apigateway, namespace: ebanking }
+spec: { selector: { app: apigateway }, ports: [{ port: 5080, targetPort: 5080 }] }
