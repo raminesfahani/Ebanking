@@ -189,12 +189,12 @@ services:
   web-customer:
     build:
       context: ../../src/apps/web-customer
-      dockerfile: ../../deploy/docker/Dockerfile.web
+      dockerfile: ../../../deploy/docker/Dockerfile.web
     depends_on: [apigateway]
     ports: ["5173:80"]
   web-admin:
     build:
       context: ../../src/apps/web-admin
-      dockerfile: ../../deploy/docker/Dockerfile.web
+      dockerfile: ../../../deploy/docker/Dockerfile.web
     depends_on: [apigateway]
     ports: ["5174:80"]

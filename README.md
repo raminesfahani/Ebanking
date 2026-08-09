@@ -2,7 +2,7 @@
 
 Ebanking is a .NET 10 and Vue banking platform organized around domain-driven bounded contexts. An API gateway exposes the public HTTP surface, PostgreSQL databases isolate service data, and Kafka carries integration events. The double-entry Ledger context is the source of truth for monetary movement.
 
-See the full English walkthrough in [docs/architecture-guide.md](docs/architecture-guide.md) (architecture, how the system works, and core processes). Also: [docs/README.md](docs/README.md), [architecture ADR](docs/adr/0001-architecture.md), and [event catalog](docs/events/catalog.md).
+See the full documentation walkthrough in [docs/architecture-guide.md](docs/architecture-guide.md) (architecture, how the system works, and core processes). Also: [docs/README.md](docs/README.md), [architecture ADR](docs/adr/0001-architecture.md), and [event catalog](docs/events/catalog.md).
 
 ## Run with Docker Compose
 
