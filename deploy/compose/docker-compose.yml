@@ -9,7 +9,10 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ebanking"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+
   kafka:
     image: apache/kafka:4.0.0
     environment:
@@ -25,6 +28,23 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
     ports: ["9092:9092"]
+    restart: unless-stopped
+
+  kafka-init:
+    image: apache/kafka:4.0.0
+    depends_on:
+      - kafka
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        echo waiting for kafka...
+        sleep 8
+        for t in ebanking.identity.user-registered ebanking.customer.changed ebanking.account.changed ebanking.ledger.changed ebanking.payment.changed ebanking.card.changed ebanking.fraud.changed ebanking.loan.changed ebanking.statement.changed ebanking.audit.changed ebanking.notification.changed ebanking.fx.changed; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic $$t --partitions 1 --replication-factor 1 --config retention.ms=604800000 || true
+        done
+        echo topics ready
+    restart: "no"
+
   redis:
     image: redis:7-alpine
     ports: ["6379:6379"]
@@ -33,6 +53,8 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
+
   identity:
     build:
       context: ../..
@@ -42,9 +64,19 @@ services:
         DLL: Ebanking.Identity.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_identity;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-identity
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5101:5101"]
+    restart: unless-stopped
+
   customer:
     build:
       context: ../..
@@ -54,9 +86,19 @@ services:
         DLL: Ebanking.Customer.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_customer;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-customer
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5102:5102"]
+    restart: unless-stopped
+
   account:
     build:
       context: ../..
@@ -66,9 +108,19 @@ services:
         DLL: Ebanking.Account.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_account;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-account
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5103:5103"]
+    restart: unless-stopped
+
   ledger:
     build:
       context: ../..
@@ -78,9 +130,19 @@ services:
         DLL: Ebanking.Ledger.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_ledger;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-ledger
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5104:5104"]
+    restart: unless-stopped
+
   payment:
     build:
       context: ../..
@@ -90,9 +152,19 @@ services:
         DLL: Ebanking.Payment.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_payment;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-payment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5105:5105"]
+    restart: unless-stopped
+
   card:
     build:
       context: ../..
@@ -102,9 +174,19 @@ services:
         DLL: Ebanking.Card.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_card;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-card
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5106:5106"]
+    restart: unless-stopped
+
   loan:
     build:
       context: ../..
@@ -114,9 +196,19 @@ services:
         DLL: Ebanking.Loan.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_loan;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-loan
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5107:5107"]
+    restart: unless-stopped
+
   fx:
     build:
       context: ../..
@@ -126,9 +218,19 @@ services:
         DLL: Ebanking.Fx.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_fx;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-fx
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5108:5108"]
+    restart: unless-stopped
+
   notification:
     build:
       context: ../..
@@ -138,9 +240,19 @@ services:
         DLL: Ebanking.Notification.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_notification;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-notification
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5109:5109"]
+    restart: unless-stopped
+
   fraud:
     build:
       context: ../..
@@ -150,9 +262,19 @@ services:
         DLL: Ebanking.Fraud.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_fraud;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-fraud
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5110:5110"]
+    restart: unless-stopped
+
   audit:
     build:
       context: ../..
@@ -162,9 +284,19 @@ services:
         DLL: Ebanking.Audit.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_audit;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-audit
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5111:5111"]
+    restart: unless-stopped
+
   statement:
     build:
       context: ../..
@@ -174,9 +306,19 @@ services:
         DLL: Ebanking.Statement.Api.dll
     environment:
       ConnectionStrings__Database: Host=postgres;Port=5432;Database=ebanking_statement;Username=ebanking;Password=ebanking
-      Kafka__Enabled: "false"
-    depends_on: [postgres]
+      Kafka__Enabled: "true"
+      Kafka__BootstrapServers: kafka:9092
+      Kafka__GroupId: ebanking-statement
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      kafka-init:
+        condition: service_completed_successfully
     ports: ["5112:5112"]
+    restart: unless-stopped
+
   apigateway:
     build:
       context: ../..
@@ -184,17 +326,36 @@ services:
       args:
         PROJECT: src/gateways/ApiGateway/ApiGateway.csproj
         DLL: ApiGateway.dll
-    depends_on: [identity, customer, account, ledger, payment]
+    depends_on:
+      identity:
+        condition: service_started
+      customer:
+        condition: service_started
+      account:
+        condition: service_started
+      ledger:
+        condition: service_started
+      payment:
+        condition: service_started
     ports: ["5080:5080"]
+    restart: unless-stopped
+
   web-customer:
     build:
       context: ../../src/apps/web-customer
       dockerfile: ../../../deploy/docker/Dockerfile.web
-    depends_on: [apigateway]
+    depends_on:
+      apigateway:
+        condition: service_started
     ports: ["5173:80"]
+    restart: unless-stopped
+
   web-admin:
     build:
       context: ../../src/apps/web-admin
       dockerfile: ../../../deploy/docker/Dockerfile.web
-    depends_on: [apigateway]
+    depends_on:
+      apigateway:
+        condition: service_started
     ports: ["5174:80"]
+    restart: unless-stopped

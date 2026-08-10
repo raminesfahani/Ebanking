@@ -5,6 +5,7 @@
     <Project Path="src/building-blocks/Ebanking.BuildingBlocks.EventBus/Ebanking.BuildingBlocks.EventBus.csproj" />
     <Project Path="src/building-blocks/Ebanking.BuildingBlocks.Infrastructure/Ebanking.BuildingBlocks.Infrastructure.csproj" />
     <Project Path="src/building-blocks/Ebanking.BuildingBlocks.Observability/Ebanking.BuildingBlocks.Observability.csproj" />
+    <Project Path="src/building-blocks/Ebanking.Contracts.Events/Ebanking.Contracts.Events.csproj" />
     <Project Path="src/building-blocks/Ebanking.SharedKernel.Tests/Ebanking.SharedKernel.Tests.csproj" />
     <Project Path="src/building-blocks/Ebanking.SharedKernel/Ebanking.SharedKernel.csproj" />
   </Folder>

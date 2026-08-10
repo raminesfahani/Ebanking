@@ -1,2 +1,2 @@
-using Ebanking.BuildingBlocks.Application.Messaging;using Ebanking.SharedKernel.Abstractions;namespace Ebanking.Identity.Application;
-public sealed record RegisterCommand(string Email,string Password,string Role):ICommand<Guid>;public sealed record LoginCommand(string Email,string Password):ICommand<string>;public sealed record UserRegisteredIntegrationEvent(Guid UserId,string Email):IntegrationEvent;
+namespace Ebanking.Identity.Application;
+// Integration events live in Ebanking.Contracts.Events

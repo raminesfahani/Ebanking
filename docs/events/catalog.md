@@ -1,27 +1,40 @@
 # Integration event catalog
 
-Integration events are immutable facts published after the producing transaction succeeds. The current contracts inherit the shared `IntegrationEvent` envelope, which supplies event identity and occurrence time. Consumers must tolerate duplicate delivery and ignore unknown fields.
+Integration events are immutable facts published **after** the producing transaction succeeds via the **transactional outbox** → Kafka. Consumers must tolerate duplicate delivery (inbox `EventId`) and ignore unknown fields.
 
-| Event | Producer | Payload | Meaning |
+| Topic | Event | Producer | Payload highlights |
 | --- | --- | --- | --- |
-| `UserRegisteredIntegrationEvent` | Identity | `UserId`, `Email` | A user registration completed. |
-| `CustomerChangedIntegrationEvent` | Customer | `AggregateId`, `Action` | A customer aggregate changed. |
-| `AccountChangedIntegrationEvent` | Account | `AggregateId`, `Action` | An account aggregate changed. |
-| `LedgerChangedIntegrationEvent` | Ledger | `AggregateId`, `Action` | A ledger aggregate changed. |
-| `PaymentChangedIntegrationEvent` | Payment | `AggregateId`, `Action` | A payment aggregate changed. |
-| `CardChangedIntegrationEvent` | Card | `AggregateId`, `Action` | A card aggregate changed. |
-| `LoanChangedIntegrationEvent` | Loan | `AggregateId`, `Action` | A loan aggregate changed. |
-| `FxChangedIntegrationEvent` | FX | `AggregateId`, `Action` | An FX aggregate changed. |
-| `NotificationChangedIntegrationEvent` | Notification | `AggregateId`, `Action` | A notification aggregate changed. |
-| `FraudChangedIntegrationEvent` | Fraud | `AggregateId`, `Action` | A fraud aggregate changed. |
-| `AuditChangedIntegrationEvent` | Audit | `AggregateId`, `Action` | An audit aggregate changed. |
-| `StatementChangedIntegrationEvent` | Statement | `AggregateId`, `Action` | A statement aggregate changed. |
+| `ebanking.identity.user-registered` | `UserRegisteredIntegrationEvent` | Identity | `UserId`, `Email` |
+| `ebanking.customer.changed` | `CustomerChangedIntegrationEvent` | Customer | `AggregateId`, `UserId`, `FullName`, `KycStatus`, `Action` |
+| `ebanking.account.changed` | `AccountChangedIntegrationEvent` | Account | `AccountId`, `CustomerId`, `Currency`, `ProjectedBalance`, `Action` |
+| `ebanking.ledger.changed` | `LedgerChangedIntegrationEvent` | Ledger | `JournalId`, `Reference`, `Lines[]`, `Action` |
+| `ebanking.payment.changed` | `PaymentChangedIntegrationEvent` | Payment | `TransferId`, `Source`, `Destination`, `Amount`, `Currency`, `Rail`, `State`, `Action` |
+| `ebanking.card.changed` | `CardChangedIntegrationEvent` | Card | `CardId`, `AccountId`, `MaskedPan`, `Status`, `Action` |
+| `ebanking.fraud.changed` | `FraudChangedIntegrationEvent` | Fraud | `AssessmentId`, `TransferId`, `Score`, `Decision`, `Action` |
+| `ebanking.loan.changed` | `LoanChangedIntegrationEvent` | Loan | `LoanId`, `CustomerId`, `Principal`, `Status`, `Action` |
+| `ebanking.statement.changed` | `StatementChangedIntegrationEvent` | Statement | `LineId`, `AccountId`, `JournalId`, amounts, `Action` |
+| `ebanking.audit.changed` | `AuditChangedIntegrationEvent` | Audit | `AggregateId`, `Actor`, `ActionName`, `Resource` |
+| `ebanking.notification.changed` | `NotificationChangedIntegrationEvent` | Notification | `AggregateId`, `Recipient`, `Subject`, `Status` |
+| `ebanking.fx.changed` | `FxChangedIntegrationEvent` | FX | `AggregateId`, `Action` |
+
+Shared contracts live in `Ebanking.Contracts.Events`.
+
+## Runtime consumers
+
+| Consumer | Subscribes | Behavior |
+| --- | --- | --- |
+| Account | `ledger.changed` | Projects balance for GUID account lines |
+| Statement | `ledger.changed` | Creates statement lines |
+| Ledger | `payment.changed` (Posted) | Posts settlement journal |
+| Fraud | `payment.changed` (RiskCheck) | Auto risk assessment |
+| Payment | `fraud.changed` (Reject) | Fails transfer |
+| Notification | `payment.changed` | Queues customer notification |
+| Audit | most topics | Append-only audit mirror |
 
 ## Contract rules
 
 - Event names and existing fields are backward-compatible within a version.
 - Add a new event version for breaking semantic or schema changes.
-- `AggregateId` identifies the changed domain aggregate; `Action` is the producer-defined transition name.
-- Never include passwords, full card data, access tokens, or unnecessary personal data.
-- Consumers record processed event IDs to provide idempotency.
-- Producers should use a transactional outbox when publication must be atomic with database changes.
+- Never include passwords, full card data, or access tokens.
+- Producers use a transactional outbox (`IOutboxWriter` + `OutboxProcessor`).
+- Compose enables Kafka (`Kafka__Enabled=true`) with per-service `Kafka__GroupId`.

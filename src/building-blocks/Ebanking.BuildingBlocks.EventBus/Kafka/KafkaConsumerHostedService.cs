@@ -75,16 +75,27 @@ public sealed class KafkaConsumerHostedService : BackgroundService
                     continue;
                 }
 
-                using var scope = _scopeFactory.CreateScope();
-                var handlerType = typeof(Abstractions.IEventHandler<>).MakeGenericType(clrType);
-                var handler = scope.ServiceProvider.GetService(handlerType);
-                if (handler is not null)
+                try
                 {
-                    var method = handlerType.GetMethod("HandleAsync")!;
-                    await (Task)method.Invoke(handler, [integrationEvent, stoppingToken])!;
-                }
+                    using var scope = _scopeFactory.CreateScope();
+                    var handlerType = typeof(Abstractions.IEventHandler<>).MakeGenericType(clrType);
+                    var handler = scope.ServiceProvider.GetService(handlerType);
+                    if (handler is not null)
+                    {
+                        var method = handlerType.GetMethod("HandleAsync")!;
+                        await (Task)method.Invoke(handler, [integrationEvent, stoppingToken])!;
+                    }
 
-                consumer.Commit(cr);
+                    consumer.Commit(cr);
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogError(ex, "Kafka handler error; will retry offset {Offset}", cr.Offset);
+                    // Do not commit — seek back so the next Consume retries this message
+                    // instead of silently skipping it while the process stays up.
+                    consumer.Seek(cr.TopicPartitionOffset);
+                    await Task.Delay(TimeSpan.FromSeconds(2), stoppingToken);
+                }
             }
             catch (ConsumeException ex)
             {
@@ -92,7 +103,7 @@ public sealed class KafkaConsumerHostedService : BackgroundService
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Kafka handler error");
+                _logger.LogError(ex, "Kafka loop error");
             }
         }
     }

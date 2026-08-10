@@ -27,6 +27,7 @@ public sealed class OutboxProcessor<TDbContext> : BackgroundService where TDbCon
             {
                 using var scope = _scopeFactory.CreateScope();
                 var db = scope.ServiceProvider.GetRequiredService<TDbContext>();
+                await OutboxSchema.EnsureAsync(db, stoppingToken);
                 var publisher = scope.ServiceProvider.GetRequiredService<IEventPublisher>();
                 var set = db.Set<OutboxMessage>();
                 var pending = await set.Where(x => x.ProcessedOn == null)

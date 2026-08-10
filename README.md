@@ -27,6 +27,16 @@ The checked-in credentials and secrets are local-development examples only.
 
 These users are seeded by Identity on first startup. Log in through `POST /identity/login`.
 
+## Event-driven money movement
+
+Domain APIs publish integration events through a **transactional outbox** to **Kafka**. Consumers project balances, statements, audit, fraud checks, and payment settlement.
+
+```powershell
+powershell -File .\scripts\demo-transactions.ps1
+```
+
+See [docs/events/catalog.md](docs/events/catalog.md) and [scripts/replay-projections.md](scripts/replay-projections.md).
+
 ## Service ports
 
 | Service | Port |
